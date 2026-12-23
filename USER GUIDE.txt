@@ -1,0 +1,50 @@
+REMINDER SPLITTER - USER GUIDE
+
+What it does
+  Takes the monthly pledge reminder document and saves every reminder as its own PDF,
+  named  Name DI M-D-YYYY FN.pdf   (for example  Testwell 20300001 3-14-2024 30051.pdf)
+
+Installing
+  1. Double-click "Reminder Splitter Setup". No administrator password is needed.
+  2. Windows may say "Windows protected your PC", because the app is not signed by a
+     known company. Choose "More info", then "Run anyway".
+  3. Open Reminder Splitter from the desktop shortcut.
+
+Splitting a batch
+  1. Drop your PDF or Word (.docx) files on the window, or press Browse files.
+  2. Check the "Save to" folder at the bottom. Press Change folder to pick another one.
+     It is remembered. "New folder for each batch" adds a folder for the month.
+  3. Press Process Reminders. Expect about 3 seconds a page. You can cancel; pages already
+     read are kept, and pressing Process Reminders again carries on.
+  4. Look at the Needs review tab. Each row says what is wrong. Click the row to compare it
+     with the page. Then click the filename to correct it, or press Looks right.
+  5. Press Save files. Each file is reopened and compared with its page before it is
+     put in the folder. A report shows the totals.
+
+What the statuses mean
+  Verified            At least two separate reads of the page agree and every check passed.
+  Needs Review        Something is missing, doesn't match or looks odd. The reason is shown.
+  Failed              The page could not be read, or isn't recognisable as a reminder.
+  Manually Reviewed   You checked it or typed its name.
+  "Verified" is strong evidence, not proof. Both reads of a scan use the same reading engine,
+  so spot-check a few pages in each batch.
+
+Good to know
+  - Blank pages are skipped and listed. A letter that runs onto a second page is kept together
+    when the pages clearly belong together. Open the preview to join or separate pages yourself.
+  - Nothing is ever replaced. If a filename is taken, the new file gets _2 added.
+  - Your original documents are only read, never changed.
+  - Everything stays on this computer. The app has no internet access and keeps no donor
+    details; only the folder you chose and the row spacing are remembered.
+
+If something goes wrong
+  - Press the "System healthy" button at the top, then Run Diagnostics. Anything that fails
+    says what to do about it.
+  - A password-protected document: remove the password in Word or Acrobat and add it again.
+  - An old .doc file: open it in Word and save it as .docx.
+  - The log at %LOCALAPPDATA%\Reminder Splitter\logs\app.log contains no donor details and can
+    be sent to whoever looks after the app.
+
+Removing the app
+  Windows Settings > Apps > Installed apps > Reminder Splitter > Uninstall.
+  The PDFs you saved are not touched.

@@ -1,0 +1,2 @@
+# the recipe is source, although the usual rules ignore *.spec
+!reminder_splitter.spec

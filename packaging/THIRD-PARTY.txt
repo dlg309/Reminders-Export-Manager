@@ -1,0 +1,13 @@
+Reminder Splitter includes these open-source components.
+
+PyMuPDF / MuPDF       GNU AGPL 3.0       https://github.com/pymupdf/PyMuPDF
+Qt and PySide6        GNU LGPL 3.0       https://www.qt.io/licensing
+LibreOffice           MPL 2.0            https://www.libreoffice.org   (license files: _internal\libreoffice)
+RapidOCR and models   Apache 2.0         https://github.com/RapidAI/RapidOCR
+ONNX Runtime          MIT                https://github.com/microsoft/onnxruntime
+OpenCV                Apache 2.0         https://opencv.org
+NumPy                 BSD 3-Clause       https://numpy.org
+Python                PSF License        https://www.python.org
+
+PyMuPDF's AGPL license means that anyone given a copy of this app may also have its source code.
+It is included as source.zip in the app's folder.
