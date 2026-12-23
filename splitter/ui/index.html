@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder Splitter</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="start">
+<div class="shell">
+<header><div class="wrap line">
+  <div class="line brand"><div class="logo"><svg viewBox="0 0 32 32"><path d="M11 4h13l4 4v15h-4M23 4v5h5M5 9h11l5 5v14H5zM16 9v6h5M9 19h8M9 23h5" stroke-width="2.1"/></svg></div>Reminder Splitter</div>
+  <button class="line source" id="source" title="See the documents in this batch" hidden><svg viewBox="0 0 30 36" class="pdfIcon"><path d="M4 1h14l8 8v25H4z" fill="#fff1ef" stroke="#d84f44" stroke-width="1.5"/><path d="M18 1v9h8" stroke="#d84f44"/><rect x="0" y="15" width="29" height="14" rx="3" fill="#d43f3c" stroke="none"/><text x="14.5" y="25.5" fill="white" stroke="none" text-anchor="middle" font-size="10" font-weight="700" id="kind">PDF</text></svg>
+  <span><b id="sourceName"></b><small id="sourceInfo"></small></span></button>
+  <span class="push"></span>
+  <button class="health" id="health" title="System health"><i class="dot"></i><span id="healthText">Checking…</span></button>
+  <button class="btn" id="add"><i data-i="plus"></i>Add files</button>
+  <button class="btn quiet" id="clear" hidden><i data-i="reset"></i>Clear</button>
+  <button class="btn quiet" id="quit"><i data-i="power"></i>Quit</button>
+</div></header>
+
+<main class="wrap" id="startView">
+  <button class="drop panel" id="drop"><span class="tile"><i data-i="upload"></i></span><b>Drop reminder documents here</b><span>PDF, scanned PDF or Word (.docx). Add as many as you like.</span><span class="btn">Browse files</span><small>Everything stays on this computer. Your original files are never changed.</small></button>
+  <section class="panel queue" id="queuePanel" aria-label="Documents to process" hidden><h2>Ready to process</h2><div class="docs" id="queue"></div></section>
+</main>
+
+<main class="wrap" id="workView" hidden>
+  <section class="panel overview" aria-label="Batch summary">
+    <div class="summary">
+      <div class="metric"><div class="tile"><i data-i="pages"></i></div><div><span>Reminders</span><strong id="count">0</strong></div></div>
+      <div class="metric"><div class="tile"><i data-i="check"></i></div><div><span>Ready to save</span><strong id="ready">0</strong></div></div>
+      <div class="metric"><div class="tile"><i data-i="alert"></i></div><div><span>Needs review</span><strong id="flagged">0</strong></div></div>
+      <div class="metric"><div class="tile"><i data-i="cash"></i></div><div><span>Total due</span><strong id="due">$0</strong></div></div>
+    </div>
+    <div class="facts line" id="facts"></div>
+    <div class="line strip" id="progress" hidden><div class="bar"><div id="fill"></div></div><span id="progressText" role="status"></span><button class="btn" id="cancel">Cancel</button></div>
+    <div class="line strip waiting" id="waiting" hidden><i data-i="alert"></i><span id="waitingText"></span></div>
+  </section>
+  <section class="panel results" aria-label="Reminders">
+    <div class="line toolbar">
+      <div class="line tabs" role="group" aria-label="Filter by status">
+        <button data-filter="all" aria-pressed="true">All reminders <span>0</span></button>
+        <button data-filter="ready" aria-pressed="false">Ready <span>0</span></button>
+        <button data-filter="review" aria-pressed="false">Needs review <span>0</span></button>
+      </div>
+      <div class="line tools">
+        <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search donor, DI, FN or filename" aria-label="Search donor, DI, FN or filename" spellcheck="false"></label>
+        <label class="density"><i data-i="density"></i><select id="density" aria-label="Row spacing"><option value="">Standard</option><option value="compact">Compact</option><option value="roomy">Roomy</option></select><i data-i="down"></i></label>
+      </div>
+    </div>
+    <div class="scroller" tabindex="0" aria-label="Scrollable reminder table">
+      <table aria-label="Pledge reminders"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
+      <div class="empty" id="empty" hidden>No reminders match this view. <button class="link" id="showAll">Show all reminders</button></div>
+    </div>
+    <div class="line footnote"><span id="shown" role="status"></span><span class="line hint"><i data-i="eye"></i>Select a row to see its page<i data-i="edit"></i>Click a filename to edit</span></div>
+  </section>
+</main>
+
+<footer><div class="line wrap">
+  <div class="line folder"><i data-i="folder"></i><b>Save to</b><span id="path"></span></div>
+  <button id="change" class="link">Change folder</button>
+  <label class="check" title="Puts each month's reminders in their own folder"><input type="checkbox" id="batchFolder">New folder for each batch</label>
+  <span class="push"></span>
+  <button id="primary" class="btn primary" disabled></button>
+</div></footer>
+</div>
+
+<div class="dropping" id="dropping"><div><i data-i="upload"></i>Drop to add these documents</div></div>
+<div id="toasts" role="alert"></div>
+
+<dialog id="preview" aria-labelledby="pTitle">
+  <div class="line dialogHead"><h2 id="pTitle"></h2><span id="pBadge"></span><span class="push"></span>
+    <button class="btn" id="pPrev" title="Previous (Left arrow)">Previous</button><button class="btn" id="pNext" title="Next (Right arrow)">Next</button>
+    <button class="icon" data-close aria-label="Close"><i data-i="x"></i></button></div>
+  <div class="previewBody"><div class="paper" id="paper"></div><div class="details" id="details"></div></div>
+</dialog>
+<dialog id="box" aria-labelledby="bTitle"><div class="line dialogHead"><h2 id="bTitle"></h2><button class="icon push" data-close aria-label="Close"><i data-i="x"></i></button></div><div id="bBody"></div><div class="line actions" id="bActions"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
