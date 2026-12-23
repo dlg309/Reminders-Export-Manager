@@ -221,3 +221,68 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Reminders Export Manager
+# Keep inputs, exports and donor records out of every checkout, including tests.
+*.[pP][dD][fF]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xXmM]
+*.[xX][lL][sS]
+*.[xX][lL][sS][xXmM]
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.[rR][tT][fF]
+*.[oO][dD][tT]
+*.[zZ][iI][pP]
+*.7[zZ]
+*.[rR][aA][rR]
+~$*
+Extracted Reminders*/
+input/
+inputs/
+output/
+outputs/
+exports/
+uploads/
+donors/
+scans/
+reports/
+temp/
+tmp/
+logs/
+.local/
+*.log.*
+*.db
+*.sqlite*
+*.[jJ][sS][oO][nN]
+*.jsonl
+*.bak
+*.tmp
+
+# Per-machine settings, credentials and developer tools
+.env.*
+*.env
+*.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Regenerate the synthetic Word file using packaging/make_assets.py.
+# Keep UI assets, installer scripts and hand-written PyInstaller recipes in Git.
+!packaging/*.spec
+/libreoffice/
+/lo-full/
+/installer-output/
+/installer/
+*.exe
+*.msi
+*.msix
+*.onnx
+*.bundle
