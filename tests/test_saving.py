@@ -162,7 +162,8 @@ def test_folder_without_permission(loaded, tmp_path):
     out = tmp_path / "locked"
     out.mkdir()
     user = f"{os.environ['USERDOMAIN']}\\{os.environ['USERNAME']}"
-    subprocess.run(["icacls", str(out), "/deny", f"{user}:(W)"], check=True, capture_output=True)
+    # Deny only creating files and folders. (W) also denies Synchronize, which stops Windows listing the folder.
+    subprocess.run(["icacls", str(out), "/deny", f"{user}:(WD,AD)"], check=True, capture_output=True)
     try:
         with pytest.raises(SaveError, match="permission"):
             loaded.save(out)
